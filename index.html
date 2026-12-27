@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17363c">
+<title>たなえさん｜ハンドメイド作家さんの棚卸し</title>
+<style>
+:root{--wall:#17363c;--wall2:#245059;--wood:#dc9c57;--wood2:#a8682f;--tag:#fff3d9;--ink:#1c3034;--sub:#586b6d;
+  --sun:#ffd04a;--pop:#d8431c;--line:#d9d2bf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--wall)}
+body{margin:0;color:#fff;line-height:1.6;min-height:100vh;-webkit-text-size-adjust:100%;
+  font-family:"Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",sans-serif;
+  background:radial-gradient(120% 60% at 50% 0,var(--wall2),var(--wall) 75%) no-repeat var(--wall)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px calc(120px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:8px 16px;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+dialog :focus-visible{outline-color:var(--pop)}
+h1{font-size:13px;font-weight:400;margin:0;text-align:center}
+h1 b{display:block;font-size:24px;line-height:1.3}
+.total{text-align:center;margin:6px 0 18px}
+.total b{display:block;font-size:clamp(44px,15vw,68px);line-height:1.1;font-weight:800;color:var(--sun);font-variant-numeric:tabular-nums}
+.total span{font-size:14px}
+.notice{background:var(--tag);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.demo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tag);color:var(--ink);border-radius:12px;padding:6px 6px 6px 14px;font-size:14px;margin-bottom:14px}
+.demo button{background:var(--ink);color:#fff;white-space:nowrap}
+
+/* 棚 */
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px;position:relative}
+.shelf::after{content:"";position:absolute;left:-6px;right:-6px;top:88px;height:14px;border-radius:4px;background:linear-gradient(var(--wood) 60%,var(--wood2) 60%);box-shadow:0 10px 14px -4px #0008}
+.slot{position:relative;padding:0 2px;min-height:146px;border-radius:8px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.slot svg{height:88px;width:78px;max-width:100%;display:block;flex:none}
+.tag{margin-top:20px;background:var(--tag);color:var(--ink);border-radius:5px;padding:2px 5px 3px;max-width:100%;line-height:1.35;font-size:11px}
+.tag b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.tag span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop svg{animation:drop .6s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes drop{from{transform:translateY(-120px) rotate(-8deg);opacity:0}}
+.empty{text-align:center;padding:6px 0 4px}
+.empty p{margin:0 0 12px}
+.ghost{background:#ffffff1c;border:1px solid #ffffff66}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(#17363c00,var(--wall) 26%);padding:26px 14px calc(14px + env(safe-area-inset-bottom))}
+.bar div{max-width:532px;margin:auto;display:flex;gap:10px}
+.bar button{flex:1;min-height:56px;font-weight:700}
+.go{background:var(--sun);color:var(--ink);font-weight:700}
+.links{display:grid;gap:10px;margin-top:6px}
+details{font-size:13px;margin-top:18px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+summary::before{content:"＋";margin-right:6px}
+details[open] summary::before{content:"−"}
+details ul{margin:0;padding-left:1.3em}
+
+/* 下から出る紙 */
+dialog{color:var(--ink);border:0;padding:0;width:100%;max-width:560px;max-height:94dvh;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fffaf0;overflow:auto}
+dialog::backdrop{background:#0a1c20b3}
+dialog[open]{animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.pad{padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.head button{padding:0 8px;color:var(--sub);min-width:44px;min-height:44px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:5px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--pop)}
+h2{font-size:23px;line-height:1.4;margin:8px 0 14px}
+h2:focus{outline:none}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kinds button{background:var(--wall2);color:#fff;padding:12px 4px 8px;font-size:13px;font-weight:700;line-height:1.35}
+.kinds svg{height:62px;width:56px;display:block;margin:0 auto 6px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 4px}
+input,select{font:inherit;font-size:18px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;min-height:54px;width:100%;padding:8px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{margin-bottom:14px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{background:#fff;border:1px solid var(--line);min-height:44px;font-size:14px;padding:4px 14px;border-radius:22px}
+.big{width:100%;min-height:56px;font-weight:700;font-size:17px;background:var(--pop);color:#fff}
+.err{color:#a92b0a;font-size:14px;font-weight:700;margin:0 0 10px}
+.stage{background:radial-gradient(circle at 50% 30%,var(--wall2),var(--wall));border-radius:18px;color:#fff;text-align:center;padding:16px 12px 12px}
+.stage svg{height:190px;width:170px;max-width:100%}
+.stage b{display:block;font-size:34px;line-height:1.2;color:var(--sun);font-variant-numeric:tabular-nums}
+input[type=range]{border:0;padding:0;background:none;accent-color:var(--pop);margin:8px 0}
+.swap{width:100%;text-decoration:underline;color:var(--sub);font-size:14px}
+.stack{display:grid;gap:10px}
+.line{background:#fff;border:2px solid var(--line);font-weight:700;width:100%}
+.hint{font-size:13px;color:var(--sub);margin:0 0 12px}
+.stack .hint{margin:0}
+
+/* 発表 */
+#reveal{max-width:none;width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;color:#fff;background:radial-gradient(90% 50% at 50% 38%,#2f6975,var(--wall) 80%);overflow:hidden auto}
+#beads{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.rv{position:relative;min-height:100%;max-width:560px;margin:auto;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;text-align:center}
+.rv p{margin:0;font-size:21px;font-weight:700}
+.rv .num{font-size:clamp(52px,19vw,104px);font-weight:800;line-height:1.15;color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{list-style:none;padding:0;margin:26px 0;font-size:15px;transition:opacity .5s}
+.rv .stack{transition:opacity .5s}
+.wait .facts,.wait .stack,.wait .tail{opacity:0;pointer-events:none}
+.rv .tail{transition:opacity .4s}
+#shot{display:block;width:auto;max-width:100%;max-height:50dvh;margin:0 auto 12px;border-radius:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 8px;font-size:16px}
+.check input{width:24px;min-height:24px;height:24px;accent-color:var(--pop)}
+.toast{position:fixed;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:532px;margin:auto;width:auto;background:var(--tag);color:var(--ink);border:0;border-radius:14px;padding:6px 6px 6px 16px;min-height:54px;font-size:14px;inset-block-start:auto}
+.toast:popover-open{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.toast button{background:var(--ink);color:#fff;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1><b>たなえさん</b>ハンドメイド作家さんの棚卸し</h1>
+  <div class="total"><b id="sum">¥0</b><span id="count"></span></div>
+  <p class="notice" id="inapp" hidden>アプリの中で開いています。入れた内容を残すために、右上か右下のメニューから「ブラウザで開く」を選んでね。</p>
+  <p class="notice" id="nosave" hidden>このブラウザでは保存できません。閉じる前に「続きから開くリンク」をコピーしてね。</p>
+  <div class="demo" id="demo" hidden><span>見本の棚を表示中</span><button type="button" id="demoOff">自分の棚を作る</button></div>
+  <div id="shelves"></div>
+  <div class="empty" id="empty"><p>まだからっぽ。<br>資材を置くと、棚がうまっていくよ。</p><button type="button" class="ghost" id="demoOn">見本の棚を見てみる</button></div>
+  <button type="button" class="ghost" id="keepBtn" style="width:100%" hidden>続きをあとでやる・結果を残す</button>
+  <details><summary>計算のしかたと、データのこと</summary><ul>
+    <li>「最後に買ったときの値段 ÷ 買った量 × 残りの量」で計算しています（1円未満は四捨五入）。</li>
+    <li>別の計算方法を税務署に届け出ている人や、送料・作りかけの作品の扱いで迷う人は、税務署や税理士さんに確認してください。</li>
+    <li>入れた内容は、このスマホ（パソコン）の中だけに保存されます。作った人には見えません。</li>
+  </ul></details>
+</main>
+<div class="bar"><div><button type="button" class="go" id="add">＋ 棚に置く</button><button type="button" class="ghost" id="show" hidden>結果を発表！</button></div></div>
+
+<dialog id="flow" aria-labelledby="q"><form class="pad" id="ff" novalidate autocomplete="off">
+  <div class="head"><button type="button" id="back">もどる</button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="quit">やめる</button></div>
+  <h2 id="q" tabindex="-1"></h2>
+  <div data-s="kind" class="kinds" id="kinds"></div>
+  <div data-s="name"><div class="f"><input id="name" maxlength="40" aria-labelledby="q" enterkeyhint="next"></div><div class="chips" id="chips"></div></div>
+  <div data-s="buy">
+    <div class="f"><label for="price">最後に買ったときの値段（円）</label><input id="price" inputmode="decimal" enterkeyhint="next"></div>
+    <div class="two"><div class="f"><label for="amount">そのときの量</label><input id="amount" inputmode="decimal" enterkeyhint="next"></div>
+    <div class="f"><label for="unit">単位</label><select id="unit"><option>個</option><option>g</option><option>ml</option><option>cm</option><option>m</option><option>枚</option><option>本</option><option>玉</option><option>袋</option></select></div></div>
+  </div>
+  <div data-s="left">
+    <div class="stage"><div id="stageArt"></div><b id="stageYen">¥0</b><span id="stageTxt"></span></div>
+    <div id="boxR"><input type="range" id="ratio" min="0" max="100" step="5" aria-label="残りの割合"></div>
+    <div id="boxN" class="f" style="margin-top:14px" hidden><label for="left" id="leftLab">残っている量</label><input id="left" inputmode="decimal"></div>
+    <button type="button" class="swap" id="swap"></button>
+  </div>
+  <div data-s="work"><div class="two"><div class="f"><label for="cost">1個の材料費（円）</label><input id="cost" inputmode="decimal"></div><div class="f"><label for="num">残っている数</label><input id="num" inputmode="decimal"></div></div></div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="big" id="next">次へ</button>
+</form></dialog>
+
+<dialog id="card" aria-labelledby="cName"><div class="pad">
+  <div class="head"><span></span><button type="button" data-close>閉じる</button></div>
+  <div class="stage"><div id="cArt"></div><b id="cYen"></b><span id="cTxt"></span></div>
+  <h2 id="cName" style="overflow-wrap:anywhere"></h2>
+  <div class="stack"><button type="button" class="big" id="cLeft">残りを直す</button><button type="button" class="line" id="cAll">名前や値段を直す</button><button type="button" class="line" id="cDel">棚から消す</button></div>
+</div></dialog>
+
+<dialog id="reveal" aria-label="棚卸しの結果"><canvas id="beads"></canvas><div class="rv" id="rv">
+  <p>あなたの棚には</p><div class="num" id="rNum"></div><p class="tail" id="rTail"></p>
+  <ul class="facts" id="facts"></ul>
+  <div class="stack"><button type="button" class="go" id="toShare">シェア画像を作る</button><button type="button" class="ghost" id="toKeep">結果を残す</button><button type="button" data-close>棚にもどる</button></div>
+</div></dialog>
+
+<dialog id="share" aria-label="シェア画像"><div class="pad">
+  <div class="head"><b>シェア画像</b><button type="button" data-close>閉じる</button></div>
+  <img id="shot" alt="棚卸しの結果の画像">
+  <label class="check"><input type="checkbox" id="hide" checked>金額を隠す</label>
+  <button type="button" class="big" id="send">シェアする・保存する</button>
+  <p class="hint" style="margin:10px 0 0">うまくいかないときは、画像を長押しして保存してね。資材の名前は画像に入りません。</p>
+</div></dialog>
+
+<dialog id="keep" aria-label="結果を残す"><div class="pad">
+  <div class="head"><b>結果を残す</b><button type="button" data-close>閉じる</button></div>
+  <div class="f"><label for="date">棚卸しの日</label><input type="date" id="date"></div>
+  <div class="stack">
+    <button type="button" class="big" id="kLink">続きから開くリンクをコピー</button>
+    <p class="hint">自分のLINEやメモに貼っておくと、消えても、スマホを変えても続きができます。入れた内容が入っているので、人には送らないでね。</p>
+    <button type="button" class="line" id="kMat">スプシ用に資材をコピー</button>
+    <button type="button" class="line" id="kWork">スプシ用に作品をコピー</button>
+    <p class="hint">「棚卸し表」の黄色いところ、空いている一番上の名前のマスに貼ってね。</p>
+    <button type="button" class="line" id="kText">文章でコピー</button>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" popover="manual" role="status"><span id="tt"></span><button type="button" id="undo"></button></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id),KEY="shizai-tana-v2",calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let items=[],demo=false,savedAt=0;
+
+/* ---- 入れ物の種類 ---- */
+const KIND={
+  bottle:{label:"液体",unit:"g",eg:["レジン液","接着剤","ニス","絵の具"]},
+  jar:{label:"パーツ・ビーズ",unit:"個",eg:["丸カン","ビーズ","ピアス金具","チャーム"]},
+  spool:{label:"糸・ひも",unit:"m",eg:["刺しゅう糸","テグス","リボン","革ひも"]},
+  yarn:{label:"毛糸",unit:"玉",eg:["毛糸","コットン糸","モヘア"]},
+  cloth:{label:"布・革・紙",unit:"cm",eg:["リネン生地","フェルト","レザー","和紙"]},
+  box:{label:"梱包・その他",unit:"枚",eg:["OPP袋","台紙","ギフト箱","シール"]},
+  work:{label:"完成した作品",eg:["ピアス","ネックレス","ポーチ","キーホルダー"]}
+};
+const COLORS=["#ff7f5c","#5cc8c2","#ffc53d","#f49ac1","#8fb8f2","#9fce63","#e8604c","#c9a7eb"];
+let uid=0;
+function art(t,c,r){
+  const id="c"+(++uid),w=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90" width="80" height="90" aria-hidden="true">${s}</svg>`;
+  if(t==="bottle"){const y=86-54*r;return w(`<clipPath id="${id}"><rect x="15" y="27" width="50" height="60" rx="9"/></clipPath><rect x="29" y="12" width="22" height="17" fill="#ffffff40"/><rect x="26" y="2" width="28" height="13" rx="3" fill="#fff3d9"/><rect x="13" y="25" width="54" height="64" rx="11" fill="#ffffff33"/><g clip-path="url(#${id})">${r>0?`<rect x="10" y="${y}" width="60" height="70" fill="${c}"/><ellipse cx="40" cy="${y}" rx="27" ry="3.5" fill="#ffffff77"/>`:""}</g><rect x="20" y="33" width="5" height="44" rx="2.5" fill="#ffffff88"/>`)}
+  if(t==="jar"){let b="",n=r>0?Math.max(1,Math.round(30*r)):0;const p=[c,"#fff3d9",c,"#ffffffaa"];for(let i=0;i<n;i++){const q=Math.floor(i/5);b+=`<circle cx="${19+(i%5)*10.4+(q%2?1.4:-.6)}" cy="${81-q*9.8}" r="5.3" fill="${p[(i*7+q)%4]}"/>`}return w(`<rect x="10" y="21" width="60" height="68" rx="12" fill="#ffffff33"/>${b}<rect x="14" y="9" width="52" height="13" rx="4" fill="#dc9c57"/><rect x="14" y="30" width="4" height="42" rx="2" fill="#ffffff66"/>`)}
+  if(t==="spool"){const W=18+38*r;let l="";for(let y=28;y<77;y+=6)l+=`<path d="M${40-W/2} ${y+3}L${40+W/2} ${y}" stroke="#0000002b" stroke-width="1.6"/>`;return w(`<rect x="33" y="14" width="14" height="68" fill="#b87a3f"/>${r>0?`<rect x="${40-W/2}" y="22" width="${W}" height="58" rx="5" fill="${c}"/>${l}`:""}<rect x="9" y="11" width="62" height="11" rx="4" fill="#f0bd80"/><rect x="9" y="78" width="62" height="11" rx="4" fill="#f0bd80"/>`)}
+  if(t==="yarn"){const R=11+25*r,y=88-R;return w(r>0?`<circle cx="40" cy="${y}" r="${R}" fill="${c}"/><g transform="translate(40 ${y}) scale(${R/36})" fill="none" stroke="#0000002e" stroke-width="2.4"><path d="M-34-8Q0-34 28-22M-35 4Q0-22 34-8M-32 16Q2-8 35 6M-8 34Q-22 6-18-30M6 35Q-8 8-4-35M20 29Q8 6 11-33"/></g>`:`<rect x="30" y="56" width="20" height="32" rx="4" fill="#f0bd80"/>`)}
+  if(t==="cloth"){let l="";const n=r>0?Math.max(1,Math.round(7*r)):0;for(let i=0;i<n;i++)l+=`<rect x="${7+(i%2)*2}" y="${78-i*11}" width="${66-(i%3)*2}" height="10.5" rx="5" fill="${c}"/><rect x="${11+(i%2)*2}" y="${82-i*11}" width="${54-(i%3)*2}" height="2" fill="#00000026"/>`;return w(l+`<rect x="5" y="87" width="70" height="3" rx="1.5" fill="#fff3d9"/>`)}
+  if(t==="box"){const h=46*r;return w(`<path d="M8 36L2 24H30L40 34L50 24H78L72 36Z" fill="#c98f55"/><rect x="8" y="34" width="64" height="55" rx="3" fill="#e5b27a"/><rect x="16" y="39" width="48" height="46" rx="3" fill="#8a5a2d"/><rect x="16" y="${85-h}" width="48" height="${h}" rx="3" fill="${c}"/>`)}
+  let p="";for(let i=0;i<6;i++)p+=`<circle cx="${40+13*Math.cos(i*Math.PI/3)}" cy="${47+13*Math.sin(i*Math.PI/3)}" r="8.5" fill="${c}"/>`;
+  return w(`<rect x="9" y="10" width="62" height="79" rx="6" fill="#fff3d9"/><circle cx="40" cy="18" r="3" fill="#17363c"/>${p}<circle cx="40" cy="47" r="7.5" fill="#ffd04a"/><rect x="24" y="74" width="32" height="4" rx="2" fill="#d9c79f"/>`);
+}
+
+/* ---- 計算 ---- */
+function num(s){const t=String(s).normalize("NFKC").replace(/[,\s円¥\\%]/g,"");return /^(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN}
+const isW=i=>i.t==="work";
+const value=i=>isW(i)?Math.round(i.cost*i.num):Math.round(i.mode==="r"?i.price*i.ratio/100:i.price*i.left/i.amount);
+const level=i=>isW(i)?1:Math.min(1,i.mode==="r"?i.ratio/100:i.left/i.amount);
+const yen=n=>"¥"+n.toLocaleString("ja-JP");
+const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
+const total=f=>items.filter(f||(()=>true)).reduce((a,i)=>a+value(i),0);
+const leftText=r=>r===0?"もうない":r===100?"まるまる残ってる":r===50?"だいたい半分":`だいたい${r}%`;
+const describe=i=>isW(i)?`1個 ${yen(i.cost)} × ${fmt(i.num)}個`:`${yen(i.price)}で${fmt(i.amount)}${i.unit}／残り ${i.mode==="r"?leftText(i.ratio):fmt(i.left)+i.unit}`;
+
+/* ---- 保存（スマホの中と、URLの # のうしろ。# のうしろはサーバーに送られない） ---- */
+const slim=()=>({d:$("date").value,t:savedAt,i:items.map(i=>isW(i)?[i.t,i.c,i.name,i.cost,i.num]:[i.t,i.c,i.name,i.price,i.amount,i.unit,i.mode,i.mode==="r"?i.ratio:i.left])});
+function fat(o){
+  if(!o||!Array.isArray(o.i))return null;
+  const list=o.i.map(a=>{const b={t:KIND[a[0]]?a[0]:"box",c:Math.abs(a[1]|0)%COLORS.length,name:String(a[2])};
+    if(isW(b))return {...b,cost:+a[3],num:+a[4]};
+    return {...b,price:+a[3],amount:+a[4],unit:String(a[5]),mode:a[6]==="r"?"r":"n",[a[6]==="r"?"ratio":"left"]:+a[7]}});
+  return list.every(i=>Number.isFinite(value(i)))?{list,date:/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:"",t:Number(o.t)||0}:null;
+}
+function store(){
+  if(demo)return;
+  savedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(slim()))}catch(e){$("nosave").hidden=false}
+  syncUrl();
+}
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function pack(){
+  let b=new TextEncoder().encode(JSON.stringify(slim())),z="0",t="";
+  if(window.CompressionStream){b=await pipe(b,new CompressionStream("deflate"));z="1"}
+  for(const x of b)t+=String.fromCharCode(x);
+  return z+btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function unpack(h){
+  try{let b=Uint8Array.from(atob(h.slice(1).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+    if(h[0]==="1")b=await pipe(b,new DecompressionStream("deflate"));
+    return fat(JSON.parse(new TextDecoder().decode(b)))}catch(e){return null}
+}
+let job=0;
+async function syncUrl(){const n=++job,h=items.length?"#d="+await pack():"";if(n===job)try{history.replaceState(null,"",location.pathname+location.search+h)}catch(e){}}
+const same=(a,b)=>JSON.stringify(a.map(i=>[i.name,describe(i)]))===JSON.stringify(b.map(i=>[i.name,describe(i)]));
+async function openLink(){
+  if(!location.hash.startsWith("#d="))return;
+  const r=await unpack(location.hash.slice(3));
+  if(!r)return toast("リンクが途中で切れているみたい。もう一度、全部コピーして開いてね");
+  if(demo){items=[];demo=false}
+  if(!items.length){items=r.list;if(r.date)$("date").value=r.date;return toast("続きから開きました")}
+  if(same(items,r.list))return;
+  if(savedAt>r.t)return toast("このスマホにある、新しいほうの棚を開きました",r.list,"リンクの棚にする");
+  const old=items;items=r.list;if(r.date)$("date").value=r.date;toast("リンクの棚を開きました",old);
+}
+
+/* ---- 棚を描く ---- */
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+let shown=0,raf;
+function countUp(node,from,to,ms,done){
+  cancelAnimationFrame(raf);
+  if(calm||from===to||document.hidden){node.textContent=yen(to);if(done)done();return}
+  const s=performance.now();
+  (function f(n){const p=Math.min(1,Math.max(0,(n-s)/ms)),e=1-Math.pow(1-p,4);node.textContent=yen(Math.round(from+(to-from)*e));if(p<1)raf=requestAnimationFrame(f);else if(done)done()})(s);
+}
+function draw(fresh=-1){
+  const box=$("shelves"),t=total();box.replaceChildren();
+  const rows=Math.max(items.length?1:2,Math.ceil(items.length/4));
+  for(let r=0;r<rows;r++){
+    const s=el("div","shelf");
+    items.slice(r*4,r*4+4).forEach((i,k)=>{
+      const n=r*4+k,b=el("button","slot"+(n===fresh||fresh==="all"?" drop":""));b.type="button";
+      b.setAttribute("aria-label",`${i.name} ${yen(value(i))}`);
+      b.innerHTML=art(i.t,COLORS[i.c],level(i));
+      if(fresh==="all")b.firstChild.style.animationDelay=n*60+"ms";
+      const g=el("span","tag");g.append(el("span","",i.name),el("b","",yen(value(i))));b.append(g);
+      b.onclick=()=>openCard(n);s.append(b);
+    });
+    if(!items.length)s.style.minHeight="118px";
+    box.append(s);
+  }
+  $("count").textContent=items.length?`${items.length}種類が棚にあります`:"あなたの棚、いくら分ある？";
+  countUp($("sum"),shown,t,700);shown=t;
+  $("empty").hidden=items.length>0;$("demo").hidden=!demo;$("show").hidden=!items.length;$("keepBtn").hidden=!items.length||demo;
+}
+function commit(f){store();draw(f)}
+let tTimer,undoItems;
+function toast(t,old,label){
+  clearTimeout(tTimer);undoItems=old||null;$("tt").textContent=t;$("undo").hidden=!old;$("undo").textContent=label||"元に戻す";
+  try{$("toast").hidePopover()}catch(e){}
+  $("toast").showPopover();tTimer=setTimeout(()=>$("toast").hidePopover(),label?20000:old?8000:3500);
+}
+$("undo").onclick=()=>{if(undoItems){items=undoItems;demo=false;commit()}$("toast").hidePopover()};
+
+/* ---- 1つずつ聞く ---- */
+let d,step,steps,editing=null,only=false;
+const Q={kind:"どんなもの？",name:"名前は？",buy:"いくらで、どれだけ買った？",left:"あと、どれくらい残ってる？",work:"材料費と、残っている数は？"};
+function startFlow(n,from){
+  editing=n;only=from==="left"||false;
+  d=n===null?{c:(demo?0:items.length)%COLORS.length,mode:"r",ratio:50}:{...items[n]};
+  for(const f of ["name","price","amount","cost","num","left"])$(f).value=d[f]??"";
+  $("unit").value=d.unit||"個";$("ratio").value=d.ratio??50;setMode(d.mode||"r");
+  plan();go(from||"kind");
+  if(!$("flow").open)$("flow").showModal();
+  focusStep();
+}
+function plan(){steps=isW(d)?["kind","name","work"]:["kind","name","buy","left"]}
+function go(s){
+  step=s;document.querySelectorAll("[data-s]").forEach(e=>e.hidden=e.dataset.s!==s);
+  $("q").textContent=Q[s];$("err").hidden=true;$("next").hidden=s==="kind";
+  const last=s===steps.at(-1);$("next").textContent=last?(editing===null?"棚に置く":"これで直す"):"次へ";
+  $("back").style.visibility=s==="kind"||only||(editing!==null&&s==="name")?"hidden":"visible";
+  $("dots").innerHTML=steps.map(x=>`<i class="${steps.indexOf(x)<=steps.indexOf(s)?"on":""}"></i>`).join("");
+  if(s==="name"){const c=$("chips");c.replaceChildren();for(const e of KIND[d.t].eg){const b=el("button","",e);b.type="button";b.onclick=()=>{$("name").value=e;$("name").focus()};c.append(b)}}
+  if(s==="left"){$("leftLab").textContent=`残っている量（${d.unit}）`;stage()}
+}
+function focusStep(){const f={name:"name",buy:"price",work:"cost"}[step];$(f||"q").focus()}
+function setMode(m){d.mode=m;$("boxR").hidden=m!=="r";$("boxN").hidden=m==="r";$("swap").textContent=m==="r"?"数えて入れる":"だいたいで入れる"}
+function stage(){
+  d.ratio=Number($("ratio").value);d.left=num($("left").value);
+  const ok=d.mode==="r"||!isNaN(d.left),l=ok?level(d):0;
+  $("stageArt").innerHTML=art(d.t,COLORS[d.c],l);$("stageYen").textContent=yen(ok?value(d):0);
+  $("stageTxt").textContent=d.mode==="r"?leftText(d.ratio):ok?`${fmt(d.left)}${d.unit} 残ってる`:"数を入れてね";
+}
+const bad=(f,t)=>{$("err").textContent=t;$("err").hidden=false;$(f).focus();return true};
+function invalid(){
+  if(step==="name"){d.name=$("name").value.trim();if(!d.name)return bad("name","名前を入れてね")}
+  if(step==="buy"){d.price=num($("price").value);d.amount=num($("amount").value);d.unit=$("unit").value;
+    if(isNaN(d.price))return bad("price","値段を数字で入れてね");if(!(d.amount>0))return bad("amount","量を0より大きい数字で入れてね")}
+  if(step==="left"&&d.mode==="n"&&isNaN(num($("left").value)))return bad("left","残っている量を数字で入れてね");
+  if(step==="work"){d.cost=num($("cost").value);d.num=num($("num").value);
+    if(isNaN(d.cost))return bad("cost","材料費を数字で入れてね");if(isNaN(d.num))return bad("num","数を数字で入れてね")}
+  return false;
+}
+$("ff").onsubmit=e=>{
+  e.preventDefault();if(step==="kind"||invalid())return;
+  const n=steps.indexOf(step);
+  if(n<steps.length-1){go(steps[n+1]);focusStep();return}
+  if(step==="left")stage();
+  const i=isW(d)?{t:d.t,c:d.c,name:d.name,cost:d.cost,num:d.num}:{t:d.t,c:d.c,name:d.name,price:d.price,amount:d.amount,unit:d.unit,mode:d.mode,[d.mode==="r"?"ratio":"left"]:d.mode==="r"?d.ratio:d.left};
+  if(demo&&editing===null){items=[];demo=false;shown=0}
+  const at=editing===null?items.length:editing;items[at]=i;
+  $("flow").close();commit(at);
+  document.querySelectorAll(".slot")[at].scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});
+};
+for(const k in KIND){const b=el("button");b.type="button";b.innerHTML=art(k,COLORS[Object.keys(KIND).indexOf(k)],.75);b.append(KIND[k].label);
+  b.onclick=()=>{if(d.t!==k){d.t=k;if(KIND[k].unit)$("unit").value=KIND[k].unit}plan();go("name");focusStep()};$("kinds").append(b)}
+$("back").onclick=()=>{go(steps[steps.indexOf(step)-1]);focusStep()};$("quit").onclick=()=>$("flow").close();
+$("ratio").oninput=$("left").oninput=stage;$("swap").onclick=()=>{setMode(d.mode==="r"?"n":"r");stage();if(d.mode==="n")$("left").focus()};
+$("add").onclick=()=>startFlow(null);
+
+/* ---- 1つを見る ---- */
+let cur;
+function openCard(n){cur=n;const i=items[n];$("cArt").innerHTML=art(i.t,COLORS[i.c],level(i));$("cYen").textContent=yen(value(i));$("cTxt").textContent=describe(i);$("cName").textContent=i.name;
+  $("cLeft").textContent=isW(i)?"数を直す":"残りを直す";$("card").showModal()}
+$("cLeft").onclick=()=>{$("card").close();startFlow(cur,isW(items[cur])?"work":"left")};
+$("cAll").onclick=()=>{$("card").close();startFlow(cur,"name")};
+$("cDel").onclick=()=>{const old=items,was=demo;items=items.filter((_,x)=>x!==cur);if(!items.length)demo=false;$("card").close();commit();toast(`「${old[cur].name}」を消しました`,was?null:old)};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+/* ---- 発表 ---- */
+const word=()=>items.some(isW)?"在庫":"資材";
+function reveal(){
+  const t=total(),mats=items.filter(i=>!isW(i)),top=[...items].sort((a,b)=>value(b)-value(a))[0],f=$("facts");
+  $("rTail").textContent=`分の${word()}が眠ってました！`;f.replaceChildren();
+  if(mats.length&&mats.length<items.length)f.append(el("li","",`資材 ${yen(total(i=>!isW(i)))} ／ 作品 ${yen(total(isW))}`));
+  f.append(el("li","",`全部で${items.length}種類`));if(value(top)>0)f.append(el("li","",`いちばんのお宝は「${top.name}」${yen(value(top))}`));
+  $("rNum").textContent=yen(0);$("rv").classList.add("wait");$("reveal").showModal();
+  const fit=yen(t).length;$("rNum").style.fontSize=fit>8?`min(${Math.floor(150/fit)}vw,84px)`:"";
+  countUp($("rNum"),0,t,2200,()=>{$("rv").classList.remove("wait");rain()});
+}
+function rain(){
+  if(calm)return;
+  const c=$("beads"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;
+  const p=Array.from({length:90},()=>({x:Math.random()*W,y:-20-Math.random()*H*.9,r:4+Math.random()*7,v:2+Math.random()*3,c:COLORS[Math.random()*COLORS.length|0]}));
+  (function f(){x.clearRect(0,0,W,H);let on=false;for(const b of p){b.y+=b.v;b.v+=.05;if(b.y<H+20)on=true;x.lineWidth=b.r*.75;x.strokeStyle=b.c;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.stroke()}if(on&&$("reveal").open)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
+}
+$("reveal").addEventListener("close",()=>{cancelAnimationFrame(raf);$("sum").textContent=yen(total())});
+$("show").onclick=reveal;$("toKeep").onclick=()=>{$("reveal").close();if(demo)toast("見本の棚です。自分の棚を作ると残せるよ");else $("keep").showModal()};$("keepBtn").onclick=()=>$("keep").showModal();
+
+/* ---- シェア画像 ---- */
+let blob=null,made=0;
+const load=s=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)});
+async function makeShot(){
+  const n=++made,hide=$("hide").checked,c=document.createElement("canvas"),W=c.width=1080,H=c.height=1920,x=c.getContext("2d"),F='"Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif';
+  const g=x.createRadialGradient(W/2,420,60,W/2,420,1300);g.addColorStop(0,"#2f6975");g.addColorStop(1,"#17363c");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const txt=(s,y,z,col,wt=700)=>{x.textAlign="center";x.fillStyle=col;do{x.font=`${wt} ${z}px ${F}`;z-=4}while(x.measureText(s).width>W-120&&z>20);x.fillText(s,W/2,y)};
+  txt("わたしの棚には",300,60,"#fff");
+  txt(hide?`${items.length}種類`:yen(total()),500,200,"#ffd04a",800);
+  txt(hide?`の${word()}が眠ってました！`:`分の${word()}が眠ってました！`,620,60,"#fff");
+  const list=items.slice(0,12);
+  for(let r=0;r<3;r++){const y=720+r*310;
+    for(let k=0;k<4;k++){const i=list[r*4+k];if(!i)continue;x.drawImage(await load(art(i.t,COLORS[i.c],level(i))),108+k*221,y+4,200,225)}
+    x.fillStyle="#dc9c57";x.fillRect(80,y+228,W-160,22);x.fillStyle="#a8682f";x.fillRect(80,y+250,W-160,12)}
+  if(items.length>12)txt(`ほか${items.length-12}種類`,1690,40,"#fff");
+  txt("たなえさん",1760,60,"#ffd04a");txt("ハンドメイド作家さんの棚卸し",1820,36,"#fff3d9");
+  const b=await new Promise(o=>c.toBlob(o,"image/png"));if(n!==made)return;
+  blob=b;if($("shot").src)URL.revokeObjectURL($("shot").src);$("shot").src=URL.createObjectURL(b);
+}
+$("toShare").onclick=async()=>{await makeShot();$("share").showModal()};$("hide").onchange=makeShot;
+$("send").onclick=async()=>{
+  const f=new File([blob],"tanaoroshi.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=el("a");a.href=$("shot").src;a.download="tanaoroshi.png";a.click();toast("画像を保存しました。見つからないときは画像を長押ししてね");
+};
+
+/* ---- 残す ---- */
+async function copy(t,done){
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const a=el("textarea");a.value=t;(document.querySelector("dialog[open]")||document.body).append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("コピーできませんでした。画面のスクショで残してね")}
+  toast(done);
+}
+const cell=s=>{s=String(s??"").replace(/[\t\r\n]+/g," ");return /^[=+\-@']/.test(s)?"'"+s:s};
+const tsv=w=>items.filter(i=>isW(i)===w).map(i=>(w?[i.name,i.cost,i.num]:[i.name,i.price,i.amount,i.unit,i.mode==="n"?i.left:"",i.mode==="r"?i.ratio:""]).map(cell).join("\t")).join("\n");
+function text(){
+  const L=[`たなえさんの棚卸し ${$("date").value}`];
+  for(const [w,t] of [[false,"資材"],[true,"完成した作品"]]){const l=items.filter(i=>isW(i)===w);if(l.length)L.push("",`【${t}】${yen(total(i=>isW(i)===w))}`,...l.map(i=>`・${i.name}：${yen(value(i))}（${describe(i)}）`))}
+  return L.concat("",`合計 ${yen(total())}`).join("\n");
+}
+$("kLink").onclick=async()=>copy(location.href.split("#")[0]+"#d="+await pack(),"コピーしました。自分のLINEかメモに貼っておいてね");
+for(const [b,w,n] of [["kMat",false,"資材"],["kWork",true,"作品"]])$(b).onclick=()=>{const t=tsv(w);t?copy(t,"コピーしました。棚卸し表に貼ってね"):toast(`${n}はまだ棚にありません`)};
+$("kText").onclick=()=>copy(text(),"コピーしました。メモやLINEに貼れます");$("date").onchange=store;
+
+/* ---- 見本 ---- */
+$("demoOn").onclick=()=>{
+  const m=(t,c,name,price,amount,unit,ratio)=>({t,c,name,price,amount,unit,mode:"r",ratio});
+  items=[m("bottle",0,"レジン液",2480,100,"g",65),m("jar",2,"丸カン",880,500,"個",80),m("spool",1,"刺しゅう糸",1320,96,"m",70),m("yarn",3,"毛糸",3960,6,"玉",90),
+    m("cloth",4,"リネン生地",4400,200,"cm",60),m("jar",3,"ビーズ",1650,300,"個",45),m("bottle",5,"ニス",990,80,"ml",30),m("box",2,"OPP袋",770,200,"枚",55),
+    {t:"work",c:3,name:"お花のピアス",cost:280,num:12},{t:"work",c:4,name:"刺しゅうポーチ",cost:640,num:5},m("spool",6,"リボン",1100,30,"m",40),m("yarn",7,"モヘア",2200,2,"玉",50)];
+  demo=true;draw("all");
+};
+$("demoOff").onclick=()=>{items=[];demo=false;draw();startFlow(null)};
+
+/* ---- はじめ ---- */
+(async()=>{
+  $("inapp").hidden=!/Instagram|FBAN|FBAV|Barcelona|\bLine\//.test(navigator.userAgent);
+  const n=new Date();$("date").value=`${n.getMonth()<6?n.getFullYear()-1:n.getFullYear()}-12-31`;
+  try{const r=fat(JSON.parse(localStorage.getItem(KEY)));if(r){items=r.list;savedAt=r.t;if(r.date)$("date").value=r.date}}catch(e){}
+  await openLink();draw();if(items.length)store();
+  addEventListener("hashchange",async()=>{await openLink();draw();if(items.length)store()});
+})();
+</script>
+</body>
+</html>
