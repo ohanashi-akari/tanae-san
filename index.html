@@ -82,7 +82,9 @@ input[type=range]{border:0;padding:0;background:none;accent-color:var(--pop);mar
 .stack{display:grid;gap:10px}
 .line{background:#fff;border:2px solid var(--line);font-weight:700;width:100%}
 a.line{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;padding:8px 16px;color:inherit;text-decoration:none}
-#keep h3{font-size:16px;margin:12px 0 0}
+a.big{display:flex;align-items:center;justify-content:center;border-radius:14px;text-decoration:none}
+.place{font-weight:400;font-size:14px;text-align:left;padding:12px 18px}.place b{display:block;font-size:19px}
+.swap{margin-top:6px}
 .hint{font-size:13px;color:var(--sub);margin:0 0 12px}
 .stack .hint{margin:0}
 
@@ -110,7 +112,7 @@ a.line{display:flex;align-items:center;justify-content:center;min-height:48px;bo
   <h1><b>たなえさん</b>ハンドメイド作家さんの棚卸し</h1>
   <div class="total"><b id="sum">¥0</b><span id="count"></span></div>
   <p class="notice" id="inapp" hidden>アプリの中で開いています。入れた内容を残すために、右上か右下のメニューから「ブラウザで開く」を選んでね。</p>
-  <p class="notice" id="nosave" hidden>このブラウザでは保存できません。閉じる前に「続きから開くリンク」をコピーしてね。</p>
+  <p class="notice" id="nosave" hidden>このブラウザでは保存できません。閉じる前に、残す場所を決めて残してね。</p>
   <div class="demo" id="demo" hidden><span>見本の棚を表示中</span><button type="button" id="demoOff">自分の棚を作る</button></div>
   <div id="shelves"></div>
   <div class="empty" id="empty"><p>まだからっぽ。<br>資材を置くと、棚がうまっていくよ。</p><button type="button" class="ghost" id="demoOn">見本の棚を見てみる</button></div>
@@ -148,7 +150,7 @@ a.line{display:flex;align-items:center;justify-content:center;min-height:48px;bo
   <div class="head"><span></span><button type="button" data-close>閉じる</button></div>
   <div class="stage"><div id="cArt"></div><b id="cYen"></b><span id="cTxt"></span></div>
   <h2 id="cName" style="overflow-wrap:anywhere"></h2>
-  <div class="stack"><button type="button" class="big" id="cLeft">残りを直す</button><button type="button" class="line" id="cAll">名前や値段を直す</button><button type="button" class="line" id="cDel">棚から消す</button></div>
+  <div class="stack"><button type="button" class="big" id="cLeft">残りを直す</button><button type="button" class="line" id="cAll">種類・名前・値段を直す</button><button type="button" class="line" id="cDel">棚から消す</button></div>
 </div></dialog>
 
 <dialog id="reveal" aria-label="棚卸しの結果"><canvas id="beads"></canvas><div class="rv" id="rv">
@@ -165,20 +167,36 @@ a.line{display:flex;align-items:center;justify-content:center;min-height:48px;bo
   <p class="hint" style="margin:10px 0 0">うまくいかないときは、画像を長押しして保存してね。資材の名前は画像に入りません。</p>
 </div></dialog>
 
-<dialog id="keep" aria-label="結果を残す"><div class="pad">
-  <div class="head"><b>結果を残す</b><button type="button" data-close>閉じる</button></div>
-  <div class="f"><label for="date">棚卸しの日</label><input type="date" id="date"></div>
-  <div class="stack">
-    <button type="button" class="big" id="kLink">続きから開くリンクをコピー</button>
-    <p class="hint">自分のLINEやメモに貼っておくと、消えても、スマホを変えても続きができます。入れた内容が入っているので、人には送らないでね。</p>
-    <h3>スプシに残す</h3>
-    <a class="line" id="kSheet" href="https://docs.google.com/spreadsheets/d/1LbgmMUWzgCWW3VlK6BT7iyebZY6iTO19NTZzVa04UQM/copy" target="_blank" rel="noopener">① 棚卸し表をもらう</a>
-    <p class="hint">Googleにログインして「コピーを作成」を押すと、自分だけの表ができます。最初の1回だけでOK。</p>
-    <button type="button" class="line" id="kMat">② 資材をコピーして貼る</button>
-    <button type="button" class="line" id="kWork">② 作品をコピーして貼る</button>
-    <p class="hint">押すとコピーされます。表の「資材」か「作品」を開いて、空いている一番上の名前のマスに貼ってね。</p>
-    <h3>メモに残す</h3>
-    <button type="button" class="line" id="kText">文章でコピー</button>
+<dialog id="keep" aria-labelledby="kTitle"><div class="pad">
+  <div class="head"><b id="kTitle"></b><button type="button" data-close>閉じる</button></div>
+  <div id="pick">
+    <p class="hint">入れ終わったら、ここで選んだ場所に残そう。<br>あとから変えられます。</p>
+    <div class="stack">
+      <button type="button" class="line place" data-p="line"><b>LINE</b>続きから開けるリンクを、自分に送る</button>
+      <button type="button" class="line place" data-p="sheet"><b>スプシ</b>自分だけの棚卸し表に残す</button>
+      <button type="button" class="line place" data-p="memo"><b>メモ</b>結果とリンクを、メモアプリに貼る</button>
+      <button type="button" class="swap" id="later">あとで決める</button>
+    </div>
+  </div>
+  <div id="put">
+    <div class="f"><label for="date">棚卸しの日</label><input type="date" id="date"></div>
+    <div class="stack" data-put="line">
+      <a class="big" id="kLine" target="_blank" rel="noopener">LINEを開いて送る</a>
+      <p class="hint">送り先は、自分だけのトークを選んでね。リンクを開くと、この棚の続きができます。入れた内容が入っているので、人には送らないでね。</p>
+      <button type="button" class="line" id="kLink">リンクだけコピー</button>
+    </div>
+    <div class="stack" data-put="sheet">
+      <a class="line" id="kSheet" href="https://docs.google.com/spreadsheets/d/1LbgmMUWzgCWW3VlK6BT7iyebZY6iTO19NTZzVa04UQM/copy" target="_blank" rel="noopener">① 棚卸し表をもらう</a>
+      <p class="hint">Googleにログインして「コピーを作成」を押すと、自分だけの表ができます。最初の1回だけでOK。</p>
+      <button type="button" class="line" id="kMat">② 資材をコピーして貼る</button>
+      <button type="button" class="line" id="kWork">② 作品をコピーして貼る</button>
+      <p class="hint">押すとコピーされます。表の「資材」か「作品」を開いて、空いている一番上の名前のマスに貼ってね。</p>
+    </div>
+    <div class="stack" data-put="memo">
+      <button type="button" class="big" id="kText">結果とリンクをコピー</button>
+      <p class="hint">メモアプリを開いて貼ってね。リンクを開くと、この棚の続きができます。入れた内容が入っているので、人には送らないでね。</p>
+    </div>
+    <button type="button" class="swap" id="rePick">残す場所を変える</button>
   </div>
 </div></dialog>
 <div class="toast" id="toast" popover="manual" role="status"><span id="tt"></span><button type="button" id="undo"></button></div>
@@ -319,7 +337,7 @@ function go(s){
   step=s;document.querySelectorAll("[data-s]").forEach(e=>e.hidden=e.dataset.s!==s);
   $("q").textContent=Q[s];$("err").hidden=true;$("next").hidden=s==="kind";
   const last=s===steps.at(-1);$("next").textContent=last?(editing===null?"棚に置く":"これで直す"):"次へ";
-  $("back").style.visibility=s==="kind"||only||(editing!==null&&s==="name")?"hidden":"visible";
+  $("back").style.visibility=s==="kind"||only?"hidden":"visible";
   $("dots").innerHTML=steps.map(x=>`<i class="${steps.indexOf(x)<=steps.indexOf(s)?"on":""}"></i>`).join("");
   if(s==="name"){const c=$("chips");c.replaceChildren();for(const e of KIND[d.t].eg){const b=el("button","",e);b.type="button";b.onclick=()=>{$("name").value=e;$("name").focus()};c.append(b)}}
   if(s==="left"){$("leftLab").textContent=`残っている量（${d.unit}）`;stage()}
@@ -350,7 +368,7 @@ $("ff").onsubmit=e=>{
   const i=isW(d)?{t:d.t,c:d.c,name:d.name,cost:d.cost,num:d.num}:{t:d.t,c:d.c,name:d.name,price:d.price,amount:d.amount,unit:d.unit,mode:d.mode,[d.mode==="r"?"ratio":"left"]:d.mode==="r"?d.ratio:d.left};
   if(demo&&editing===null){items=[];demo=false;shown=0}
   const at=editing===null?items.length:editing;items[at]=i;
-  $("flow").close();commit(at);
+  $("flow").close();commit(at);askPlace();
   document.querySelectorAll(".slot")[at].scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});
 };
 for(const k in KIND){const b=el("button");b.type="button";b.innerHTML=art(k,COLORS[Object.keys(KIND).indexOf(k)],.75);b.append(KIND[k].label);
@@ -364,7 +382,7 @@ let cur;
 function openCard(n){cur=n;const i=items[n];$("cArt").innerHTML=art(i.t,COLORS[i.c],level(i));$("cYen").textContent=yen(value(i));$("cTxt").textContent=describe(i);$("cName").textContent=i.name;
   $("cLeft").textContent=isW(i)?"数を直す":"残りを直す";$("card").showModal()}
 $("cLeft").onclick=()=>{$("card").close();startFlow(cur,isW(items[cur])?"work":"left")};
-$("cAll").onclick=()=>{$("card").close();startFlow(cur,"name")};
+$("cAll").onclick=()=>{$("card").close();startFlow(cur,"kind")};
 $("cDel").onclick=()=>{const old=items,was=demo;items=items.filter((_,x)=>x!==cur);if(!items.length)demo=false;$("card").close();commit();toast(`「${old[cur].name}」を消しました`,was?null:old)};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 
@@ -386,7 +404,7 @@ function rain(){
   (function f(){x.clearRect(0,0,W,H);let on=false;for(const b of p){b.y+=b.v;b.v+=.05;if(b.y<H+20)on=true;x.lineWidth=b.r*.75;x.strokeStyle=b.c;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.stroke()}if(on&&$("reveal").open)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
 }
 $("reveal").addEventListener("close",()=>{cancelAnimationFrame(raf);$("sum").textContent=yen(total())});
-$("show").onclick=reveal;$("toKeep").onclick=()=>{$("reveal").close();if(demo)toast("見本の棚です。自分の棚を作ると残せるよ");else $("keep").showModal()};$("keepBtn").onclick=()=>$("keep").showModal();
+$("show").onclick=reveal;$("toKeep").onclick=()=>{$("reveal").close();if(demo)toast("見本の棚です。自分の棚を作ると残せるよ");else openKeep()};$("keepBtn").onclick=()=>openKeep();
 
 /* ---- シェア画像 ---- */
 let blob=null,made=0;
@@ -414,6 +432,30 @@ $("send").onclick=async()=>{
   const a=el("a");a.href=$("shot").src;a.download="tanaoroshi.png";a.click();toast("画像を保存しました。見つからないときは画像を長押ししてね");
 };
 
+/* ---- 残す場所 ---- */
+const PLACE={line:"LINE",sheet:"スプシ",memo:"メモ"},PKEY="shizai-tana-place";
+let place="",asked=false,early=false,link="";
+try{const p=localStorage.getItem(PKEY);if(PLACE[p])place=p;asked=!!p}catch(e){}
+function setPlace(p){place=p;asked=true;try{localStorage.setItem(PKEY,p||"later")}catch(e){}label()}
+function label(){$("keepBtn").textContent=place?PLACE[place]+"に残す":"残す場所を決める"}
+function keepView(pick){
+  $("pick").hidden=!pick;$("put").hidden=pick;$("kTitle").textContent=pick?"どこに残しておく？":PLACE[place]+"に残す";
+  document.querySelectorAll("[data-put]").forEach(e=>e.hidden=e.dataset.put!==place);
+}
+async function freshLink(){
+  link=location.href.split("#")[0]+"#d="+await pack();
+  $("kLine").href="https://line.me/R/share?text="+encodeURIComponent("たなえさんの棚（続きから開く）\n"+link);
+}
+async function openKeep(first=false){early=first;await freshLink();keepView(!place);if(!$("keep").open)$("keep").showModal()}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+  setPlace(b.dataset.p);
+  if(early){$("keep").close();toast(`全部入れたら「${PLACE[place]}に残す」を押してね`)}else keepView(false)});
+$("later").onclick=()=>{if(!place)setPlace("");$("keep").close()};
+$("rePick").onclick=()=>{early=false;keepView(true)};
+// 1つ目を棚に置いたあと、まだ決めていなければ1回だけ聞く
+function askPlace(){setTimeout(()=>{if(!asked&&!demo&&items.length&&!document.querySelector("dialog[open]"))openKeep(true)},1100)}
+label();
+
 /* ---- 残す ---- */
 async function copy(t,done){
   try{await navigator.clipboard.writeText(t)}catch(e){
@@ -427,9 +469,9 @@ function text(){
   for(const [w,t] of [[false,"資材"],[true,"完成した作品"]]){const l=items.filter(i=>isW(i)===w);if(l.length)L.push("",`【${t}】${yen(total(i=>isW(i)===w))}`,...l.map(i=>`・${i.name}：${yen(value(i))}（${describe(i)}）`))}
   return L.concat("",`合計 ${yen(total())}`).join("\n");
 }
-$("kLink").onclick=async()=>copy(location.href.split("#")[0]+"#d="+await pack(),"コピーしました。自分のLINEかメモに貼っておいてね");
+$("kLink").onclick=()=>copy(link,"コピーしました。自分のLINEかメモに貼っておいてね");
 for(const [b,w,n] of [["kMat",false,"資材"],["kWork",true,"作品"]])$(b).onclick=()=>{const t=tsv(w);t?copy(t,"コピーしました。棚卸し表に貼ってね"):toast(`${n}はまだ棚にありません`)};
-$("kText").onclick=()=>copy(text(),"コピーしました。メモやLINEに貼れます");$("date").onchange=store;
+$("kText").onclick=()=>copy(text()+"\n\n続きから開く：\n"+link,"コピーしました。メモアプリに貼ってね");$("date").onchange=()=>{store();freshLink()};
 
 /* ---- 見本 ---- */
 $("demoOn").onclick=()=>{
